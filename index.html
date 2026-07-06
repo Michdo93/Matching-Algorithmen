@@ -14,6 +14,8 @@
             --accent-light: #f0fdfa;
             --card-bg: #ffffff;
             --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #22c55e;
         }
 
         * {
@@ -23,7 +25,7 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.6;
@@ -33,29 +35,22 @@
         header {
             background: linear-gradient(135deg, #1e3a8a, #2563eb);
             color: white;
-            padding: 40px 20px;
+            padding: 50px 20px;
             text-align: center;
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        header p { font-size: 1.2rem; opacity: 0.9; }
 
         nav {
             background-color: var(--card-bg);
             border-bottom: 1px solid var(--border);
-            sticky-top: 0;
             position: sticky;
             top: 0;
             z-index: 100;
             display: flex;
             justify-content: center;
+            flex-wrap: wrap;
             padding: 10px;
         }
 
@@ -63,7 +58,7 @@
             color: var(--text-color);
             text-decoration: none;
             padding: 8px 16px;
-            margin: 0 5px;
+            margin: 5px;
             border-radius: 6px;
             font-weight: 500;
             transition: all 0.2s;
@@ -98,56 +93,24 @@
             padding-left: 12px;
         }
 
-        h3 {
-            margin-top: 20px;
-            margin-bottom: 10px;
-            color: #334155;
-        }
+        h3 { margin-top: 25px; margin-bottom: 10px; color: #334155; }
+        p { margin-bottom: 15px; color: #475569; }
+        ul { margin-left: 20px; margin-bottom: 15px; color: #475569; }
+        li { margin-bottom: 5px; }
 
-        p {
-            margin-bottom: 15px;
-            color: #475569;
-        }
-
-        .grid {
-            display: table;
-            width: 100%;
-            margin: 20px 0;
-        }
-
-        .row {
-            display: table-row;
-        }
-
-        .col {
-            display: table-cell;
-            width: 50%;
-            padding: 15px;
-            vertical-align: top;
-        }
-
-        /* Interactive Sandbox Styles */
         .sandbox {
             background-color: #f1f5f9;
             border-radius: 8px;
             padding: 20px;
-            margin-top: 15px;
+            margin: 20px 0;
         }
 
-        .control-group {
-            margin-bottom: 12px;
-        }
+        .grid { display: flex; gap: 20px; flex-wrap: wrap; }
+        .col { flex: 1; min-width: 280px; }
 
-        .control-group label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .control-group input[type="range"] {
-            width: 100%;
-        }
+        .control-group { margin-bottom: 15px; }
+        .control-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+        .control-group input[type="range"] { width: 100%; }
 
         .match-bar-container {
             background-color: #e2e8f0;
@@ -158,12 +121,7 @@
             overflow: hidden;
         }
 
-        .match-bar {
-            background-color: var(--accent);
-            height: 100%;
-            width: 0%;
-            transition: width 0.3s;
-        }
+        .match-bar { background-color: var(--accent); height: 100%; width: 0%; transition: width 0.3s; }
 
         pre {
             background-color: #0f172a;
@@ -171,54 +129,45 @@
             padding: 15px;
             border-radius: 8px;
             overflow-x: auto;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: monospace;
             font-size: 0.9rem;
             margin: 15px 0;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        blockquote {
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--success);
+            padding: 15px;
             margin: 20px 0;
+            border-radius: 4px;
         }
 
-        table th, table td {
-            border: 1px solid var(--border);
-            padding: 12px;
-            text-align: left;
+        .alert-box {
+            background-color: #fef2f2;
+            border-left: 4px solid var(--danger);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
         }
 
-        table th {
-            background-color: var(--primary-light);
-            color: var(--primary);
-        }
-
-        .flex-container {
-            display: table;
-            width: 100%;
-        }
-
-        .node-col {
-            display: table-cell;
-            width: 30%;
-            text-align: center;
-            vertical-align: middle;
-        }
-
+        /* Graphen-Visualisierung */
+        .flex-container { display: flex; justify-content: space-around; align-items: center; margin: 20px 0; }
+        .node-col { display: flex; flex-direction: column; gap: 15px; }
         .node {
             background: white;
             border: 2px solid #94a3b8;
-            border-radius: 20px;
-            padding: 8px 15px;
-            margin: 10px auto;
-            width: 120px;
+            border-radius: 8px;
+            padding: 10px 20px;
+            width: 140px;
+            text-align: center;
             font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
         }
-
-        .node.active {
-            border-color: var(--primary);
-            background-color: var(--primary-light);
-        }
+        .node.active { border-color: var(--primary); background-color: var(--primary-light); }
+        .node.selected { background-color: #fef08a; border-color: #eab308; }
+        .node.matched { background-color: #bbf7d0; border-color: #22c55e; }
 
         .log-box {
             background-color: #1e293b;
@@ -235,16 +184,14 @@
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 8px 16px;
+            padding: 10px 20px;
             border-radius: 6px;
             cursor: pointer;
             font-weight: 500;
             margin-right: 5px;
+            margin-top: 10px;
         }
-
-        .btn:hover {
-            background-color: #1d4ed8;
-        }
+        .btn:hover { background-color: #1d4ed8; }
     </style>
 </head>
 <body>
@@ -255,148 +202,263 @@
     </header>
 
     <nav>
+        <a href="#intro">Wichtige Abgrenzung</a>
         <a href="#score">1. Score-Matching</a>
         <a href="#gale-shapley">2. Gale-Shapley</a>
         <a href="#bipartite">3. Maximum Bipartite</a>
+        <a href="#challenge">🎯 HR-Challenge</a>
     </nav>
 
     <main>
+        <!-- ABGRENZUNG -->
+        <section id="intro">
+            <h2>Wichtige Abgrenzung vorab</h2>
+            <p>Wenn man im Internet nach "Matching-Algorithmen" sucht, stößt man oft auf zwei völlig verschiedene Welten. Es ist wichtig, diese nicht zu verwechseln:</p>
+            <div class="alert-box">
+                <strong>Was wir HIER NICHT behandeln: String-Matching</strong><br>
+                Algorithmen wie <em>Knuth-Morris-Pratt</em> oder Textsuchverfahren prüfen, ob eine bestimmte Zeichenkette in einem Text vorkommt (z.B. Strg+F im Browser). Das ist reines Text-Parsing.
+            </div>
+            <p><strong>Was wir HIER behandeln: Graphentheoretisches & Strategisches Matching</strong><br>
+            Wir untersuchen die mathematische Zuordnung von Entitäten (Menschen zu Jobs, Fahrer zu Fahrgästen, Studenten zu Universitäten) basierend auf Kriterien, mathematischen Graphen oder strategischen Präferenzen.</p>
+        </section>
+
         <!-- SECTION 1: SCORE MATCHING -->
         <section id="score">
             <h2>1. Kriterienbasiertes Score-Matching</h2>
-            <p>Das einfachste Matching-Verfahren basiert auf gewichteten Punkten. Jede Partei legt fest, wie wichtig ihr bestimmte Eigenschaften sind. Das System berechnet daraus eine Prozentzahl für Übereinstimmungen.</p>
+            <p>Das ist das Fundament moderner Dating- und Jobbörsen-Plattformen. Jedes Profil wird als Vektor aus Eigenschaften dargestellt. Der Nutzer gewichtet, wie wichtig ihm einzelne Kriterien sind, und das System berechnet ein Skalarprodukt.</p>
             
             <div class="sandbox">
-                <h3>Interaktive Sandbox: Passe deine Prioritäten an</h3>
+                <h3>Interaktive Sandbox: Gewichte deine Prioritäten</h3>
+                <p>Verstelle die Schieberegler, um zu sehen, wie sich die Übereinstimmung der Profile in Echtzeit verschiebt.</p>
                 <div class="grid">
-                    <div class="row">
-                        <div class="col">
-                            <div class="control-group">
-                                <label for="weight-remote">Wichtigkeit Homeoffice (0-10):</label>
-                                <input type="range" id="weight-remote" min="0" max="10" value="8" oninput="updateScores()">
-                            </div>
-                            <div class="control-group">
-                                <label for="weight-salary">Wichtigkeit Top-Gehalt (0-10):</label>
-                                <input type="range" id="weight-salary" min="0" max="10" value="4" oninput="updateScores()">
-                            </div>
+                    <div class="col">
+                        <div class="control-group">
+                            <label for="weight-remote">Wichtigkeit Homeoffice (0-10):</label>
+                            <input type="range" id="weight-remote" min="0" max="10" value="8" oninput="updateScores()">
                         </div>
-                        <div class="col">
-                            <h4>Beste Job-Matches für dich:</h4>
-                            <div style="margin-top: 10px;">
-                                <strong>Tech Corp (100% Remote, mäßiges Gehalt)</strong>
-                                <div class="match-bar-container"><div id="bar-tech" class="match-bar"></div></div>
-                            </div>
-                            <div style="margin-top: 15px;">
-                                <strong>Finance Inc (Präsenzpflicht, Spitzengehalt)</strong>
-                                <div class="match-bar-container"><div id="bar-finance" class="match-bar"></div></div>
-                            </div>
+                        <div class="control-group">
+                            <label for="weight-salary">Wichtigkeit Spitzengehalt (0-10):</label>
+                            <input type="range" id="weight-salary" min="0" max="10" value="3" oninput="updateScores()">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <h4>Errechnete Matches:</h4>
+                        <div style="margin-top: 10px;">
+                            <strong>Startup X (100% Remote, faires Gehalt)</strong>
+                            <div class="match-bar-container"><div id="bar-tech" class="match-bar"></div></div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <strong>Konzern Y (Präsenzpflicht, Traumgehalt)</strong>
+                            <div class="match-bar-container"><div id="bar-finance" class="match-bar"></div></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <h3>Implementierung im Code (SQL-Beispiel)</h3>
-            <p>In echten Systemen lässt sich dieses Matching extrem schnell direkt auf Datenbankebene mit einfachen mathematischen Formeln berechnen:</p>
-            <pre>SELECT job_title,
-       ((offers_remote * :user_pref_remote * 0.6) + 
-        (pays_well * :user_pref_salary * 0.4)) AS match_score
-FROM jobs
+            <h3>Technische Umsetzung im Code</h3>
+            <p>Bei klassischen relationalen Datenbanken lässt sich dieses Scoring direkt hocheffizient via SQL lösen:</p>
+            <pre>SELECT job_title, 
+       ((offers_remote * :user_pref_remote * 0.7) + 
+        (pays_well * :user_pref_salary * 0.3)) AS match_score
+FROM jobs 
 ORDER BY match_score DESC;</pre>
+
+            <p>Moderne Plattformen nutzen für komplexe, Freitext-basierte KI-Profile sogenannte <strong>Vektorenbettungen (Embeddings)</strong> und berechnen die Kosinus-Ähnlichkeit in spezialisierten Vektordatenbanken (oder via <code>pgvector</code> in PostgreSQL):</p>
+            <pre>SELECT profile_name, 
+       (1 - (embedding <=> :user_search_embedding)) AS similarity
+FROM candidate_profiles 
+ORDER BY similarity DESC LIMIT 3;</pre>
         </section>
 
         <!-- SECTION 2: GALE-SHAPLEY -->
         <section id="gale-shapley">
-            <h2>2. Gale-Shapley (Stabiles Matching)</h2>
-            <p>Wenn zwei Gruppen jeweils eine Rangliste von Favoriten der Gegenseite haben (z. B. Universitäten und Studenten), löst der <strong>Gale-Shapley-Algorithmus</strong> das Problem so, dass eine <em>stabile Zuordnung</em> entsteht. Das bedeutet: Es gibt kein Paar, das heimlich miteinander durchbrennen würde, weil sie sich gegenseitig lieber hätten als ihre aktuellen Partner.</p>
-            
-            <p><strong>Das Prinzip:</strong> Eine Seite macht Anträge (Proposer). Die andere Seite nimmt diese vorläufig an oder lehnt ab, wenn ein besserer Bewerber vorbeikommt.</p>
-            
-            <h3>Technische Integration</h3>
-            <p>Solche zweiseitigen Märkte werden meistens im Backend (z.B. in Python oder Node.js) im Arbeitsspeicher berechnet, da der Zustand iterativ angepasst werden muss.</p>
-            <pre>function galeShapley(proposers, acceptors) {
-    // Iterative Anträge, bis alle stabil vergeben sind...
-}</pre>
+            <h2>2. Gale-Shapley (Das stabile Ehe-Problem)</h2>
+            <p>Was passiert, wenn reines Scoring nicht mehr reicht? Wenn alle Bewerber zum absolut besten Job vermittelt werden wollen, dieser aber nur einen Platz hat? Dann bricht ein einseitiges Scoring zusammen.</p>
+            <p>Der <strong>Gale-Shapley-Algorithmus</strong> (Nobelpreis für Ökonomie) garantiert eine <em>stabile Paarung</em> in zweiseitigen Märkten. Stabil bedeutet: Es gibt im Nachhinein keine zwei Akteure auf unterschiedlichen Seiten, die lieber miteinander als mit ihren zugewiesenen Partnern zusammen wären.</p>
+            <blockquote>
+                <strong>Das Prinzip:</strong> Eine Seite klopft der Reihe nach bei ihren Favoriten an. Die Gegenseite hält Anträge "vorläufig fest" (Verlobung auf Abruf), wirft den Partner aber sofort raus, sobald ein in ihrer eigenen Rangliste höher platzierter Kandidat anklopft.
+            </blockquote>
         </section>
 
         <!-- SECTION 3: MAXIMUM BIPARTITE MATCHING -->
         <section id="bipartite">
-            <h2>3. Maximum Bipartite Matching</h2>
-            <p>Hier geht es nicht um die individuelle Liebe oder Präferenzen, sondern um die <strong>maximale Systemeffizienz</strong>. Perfekt für Logistik-Plattformen wie Uber oder Lieferdienste: Wie teilt man Fahrer und Fahrgäste so auf, dass insgesamt die maximale Anzahl an Fahrten stattfindet?</p>
+            <h2>3. Maximum Bipartite Matching & Systemeffizienz</h2>
+            <p>In wissenschaftlichen Arbeiten zur geschichtlichen Entwicklung von Matching-Systemen (wie der von A. Kouroutsidis, 2020) wird deutlich, wie wichtig die Unterscheidung von Graphklassen ist. Bei zweiseitigen Plattformen wie Uber oder Lieferdiensten spielen persönliche Vorlieben oft keine Rolle – das System muss stattdessen die <strong>Gesamtanzahl der Matches maximieren</strong> (Kardinalität).</p>
+            <p>Hier greift das Prinzip der <strong>augmentierenden Pfade</strong>: Wenn ein Fahrer blockiert ist, wird geprüft, ob man eine Kette von bestehenden Verbindungen so verschieben kann, dass am Ende eine Person mehr glücklich vermittelt ist.</p>
             
             <div class="sandbox">
-                <h3>Interaktiver Simulator (Ford-Fulkerson Prinzip)</h3>
-                <p>Klicke auf "Nächster Schritt", um zu sehen, wie der Algorithmus Pfade sucht und bestehende Zuweisungen dynamisch optimiert ("augmentiert"), um die Gesamtzahl der Matches zu erhöhen.</p>
-                
-                <div class="flex-container" style="margin: 20px 0;">
+                <h3>Simulator: Das Ausweich-Prinzip</h3>
+                <p>Klicke auf den Button, um zu sehen, wie der Algorithmus ein bestehendes Match aufbricht, um die Gesamteffizienz zu steigern.</p>
+                <div class="flex-container">
                     <div class="node-col">
-                        <div id="driver-0" class="node">Fahrer 1</div>
-                        <div id="driver-1" class="node">Fahrer 2</div>
-                        <div id="driver-2" class="node">Fahrer 3</div>
+                        <div id="d-0" class="node">Fahrer 1</div>
+                        <div id="d-1" class="node">Fahrer 2</div>
+                        <div id="d-2" class="node">Fahrer 3</div>
                     </div>
-                    <div class="node-col" style="font-size: 2rem; color: #94a3b8;">➔</div>
+                    <div style="font-size: 2rem; color: #cbd5e1;">➔</div>
                     <div class="node-col">
-                        <div id="passenger-0" class="node">Kunde A</div>
-                        <div id="passenger-1" class="node">Kunde B</div>
-                        <div id="passenger-2" class="node">Kunde C</div>
+                        <div id="p-0" class="node">Kunde A</div>
+                        <div id="p-1" class="node">Kunde B</div>
+                        <div id="p-2" class="node">Kunde C</div>
                     </div>
                 </div>
-                
-                <button class="btn" onclick="nextBipartiteStep()">Nächster Schritt</button>
+                <button class="btn" onclick="triggerBipartite()">Nächster Schritt</button>
                 <button class="btn" style="background-color: #64748b;" onclick="resetBipartite()">Zurücksetzen</button>
-                
-                <div id="bipartite-log" class="log-box">Simulator bereit. Klicke auf "Nächster Schritt"...</div>
+                <div id="bipartite-log" class="log-box">Bereit für Simulation...</div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE CHALLENGE -->
+        <section id="challenge">
+            <h2>🎯 Interaktive Challenge: Sei du der Algorithmus!</h2>
+            <p><strong>Dein Job:</strong> Du bist HR-Manager. Du musst 3 Bewerber auf 3 freie Stellen verteilen. Jede Stelle darf nur einmal besetzt werden.</p>
+            <p><strong>Die Falle:</strong> Wenn du rein "gierig" vorgehst (Greedy-Ansatz) und der besten Bewerberin sofort ihren absoluten Traumjob gibst, wird eine andere Person komplett leer ausgehen und arbeitslos bleiben! Du musst ein <strong>perfektes Matching</strong> finden, bei dem alle 3 vermittelt sind.</p>
+            
+            <div class="sandbox" style="background-color: #f8fafc; border: 2px dashed #cbd5e1;">
+                <h4>Verfügbare Qualifikationen (Scores in %):</h4>
+                <ul>
+                    <li><strong>Anna:</strong> Entwickler (90%), Marketing (80%)</li>
+                    <li><strong>Ben:</strong> Entwickler (85%) <span style="color: var(--danger); font-weight: bold;">(Kann sonst nichts!)</span></li>
+                    <li><strong>Chris:</strong> Entwickler (70%), Sales (75%)</li>
+                </ul>
+
+                <div class="grid" style="margin-top: 20px;">
+                    <div class="col" style="text-align: center;">
+                        <h5>Bewerber (Klicken zum Auswählen)</h5>
+                        <div id="c-anna" class="node" onclick="selectCandidate('anna')">Anna</div>
+                        <div id="c-ben" class="node" onclick="selectCandidate('ben')">Ben</div>
+                        <div id="c-chris" class="node" onclick="selectCandidate('chris')">Chris</div>
+                    </div>
+                    <div class="col" style="text-align: center;">
+                        <h5>Offene Stellen (Danach hierhin klicken)</h5>
+                        <div id="j-dev" class="node" onclick="assignToJob('dev')">Job: Entwickler</div>
+                        <div id="j-mkt" class="node" onclick="assignToJob('mkt')">Job: Marketing</div>
+                        <div id="j-sales" class="node" onclick="assignToJob('sales')">Job: Sales</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn" style="background-color: #0d9488;" onclick="checkChallenge()">Zuordnung prüfen</button>
+                    <button class="btn" style="background-color: #64748b;" onclick="resetChallenge()">Zurücksetzen</button>
+                </div>
+                <div id="challenge-feedback" class="log-box" style="background-color: #0f172a; height: 70px;">Wähle zuerst links einen Bewerber und dann rechts einen Job aus!</div>
             </div>
         </section>
     </main>
 
     <script>
-        // Score Matching Logik
+        // 1. Score Matching
         function updateScores() {
-            const wRemote = parseFloat(document.getElementById('weight-remote').value);
-            const wSalary = parseFloat(document.getElementById('weight-salary').value);
-            const maxWeight = wRemote + wSalary || 1;
+            const r = parseFloat(document.getElementById('weight-remote').value);
+            const s = parseFloat(document.getElementById('weight-salary').value);
+            const total = r + s || 1;
 
-            // Attribute: Tech Corp (Remote: 1.0, Salary: 0.3)
-            const scoreTech = ((1.0 * wRemote) + (0.3 * wSalary)) / maxWeight * 100;
-            // Attribute: Finance Inc (Remote: 0.0, Salary: 1.0)
-            const scoreFinance = ((0.0 * wRemote) + (1.0 * wSalary)) / maxWeight * 100;
+            const startup = ((1.0 * r) + (0.4 * s)) / total * 100;
+            const konzern = ((0.0 * r) + (1.0 * s)) / total * 100;
 
-            document.getElementById('bar-tech').style.width = scoreTech + '%';
-            document.getElementById('bar-finance').style.width = scoreFinance + '%';
+            document.getElementById('bar-tech').style.width = startup + '%';
+            document.getElementById('bar-finance').style.width = konzern + '%';
         }
 
-        // Bipartite Simulation Logik
-        let bipartiteStep = 0;
-        function nextBipartiteStep() {
+        // 2. Bipartite Simulator
+        let bStep = 0;
+        function triggerBipartite() {
             const log = document.getElementById('bipartite-log');
-            if (bipartiteStep === 0) {
-                document.getElementById('driver-0').classList.add('active');
-                document.getElementById('passenger-0').classList.add('active');
-                log.innerHTML = "Schritt 1: Fahrer 1 sucht den nächsten freien Kunden... Kunde A ist frei! Temporäres Match erstellt.";
-                bipartiteStep++;
-            } else if (bipartiteStep === 1) {
-                document.getElementById('driver-1').classList.add('active');
-                document.getElementById('passenger-1').classList.add('active');
-                log.innerHTML = "Schritt 2: Fahrer 2 sucht... Kunde B ist frei! Temporäres Match erstellt.";
-                bipartiteStep++;
-            } else if (bipartiteStep === 2) {
-                document.getElementById('driver-2').classList.add('active');
-                log.innerHTML = "Schritt 3: Fahrer 3 sucht. Kunde A ist besetzt von Fahrer 1. Augmentierender Pfad startet: Fahrer 1 wird gefragt, ob er ausweichen kann...";
-                bipartiteStep++;
-            } else if (bipartiteStep === 3) {
-                document.getElementById('passenger-2').classList.add('active');
-                log.innerHTML = "Schritt 4: Erfolg! Fahrer 1 weicht auf den freien Kunden C aus. Fahrer 3 übernimmt Kunde A. Alle 3 Fahrer sind vermittelt! (Maximale Kapazität erreicht).";
-                bipartiteStep++;
+            if(bStep===0) {
+                document.getElementById('d-0').classList.add('matched');
+                document.getElementById('p-0').classList.add('matched');
+                log.innerHTML = "[Suche] Fahrer 1 krallt sich den freien Kunden A. (Matches: 1)";
+                bStep++;
+            } else if(bStep===1) {
+                document.getElementById('d-1').classList.add('matched');
+                document.getElementById('p-1').classList.add('matched');
+                log.innerHTML = "[Suche] Fahrer 2 krallt sich den freien Kunden B. (Matches: 2)";
+                bStep++;
+            } else if(bStep===2) {
+                document.getElementById('d-2').classList.add('active');
+                log.innerHTML = "[Konflikt] Fahrer 3 will auch zu Kunde A. Kunde A ist aber besetzt! Ein 'augmentierender Pfad' startet...";
+                bStep++;
+            } else if(bStep===3) {
+                document.getElementById('d-0').classList.remove('matched');
+                document.getElementById('d-0').classList.add('active');
+                document.getElementById('p-2').classList.add('matched');
+                log.innerHTML = "[Verschiebung] Fahrer 1 ist flexibel und weicht freiwillig auf den freien Kunden C aus!";
+                bStep++;
+            } else if(bStep===4) {
+                document.getElementById('d-0').classList.remove('active');
+                document.getElementById('d-0').classList.add('matched');
+                document.getElementById('d-2').classList.remove('active');
+                document.getElementById('d-2').classList.add('matched');
+                log.innerHTML = "[Erfolg] Dadurch wird Kunde A frei für Fahrer 3. Alle vermittelt! Maximale Systemeffizienz erreicht (Matches: 3).";
+                bStep++;
+            }
+        }
+        function resetBipartite() {
+            bStep = 0;
+            document.querySelectorAll('#bipartite .node').forEach(n => n.className = 'node');
+            document.getElementById('bipartite-log').innerHTML = "Zurückgesetzt. Bereit.";
+        }
+
+        // 3. Challenge Logik
+        let selectedCandidate = null;
+        let assignments = { anna: null, ben: null, chris: null };
+
+        function selectCandidate(cand) {
+            document.querySelectorAll('[id^="c-"]').forEach(n => n.classList.remove('selected'));
+            selectedCandidate = cand;
+            document.getElementById('c-' + cand).classList.add('selected');
+        }
+
+        function assignToJob(job) {
+            if (!selectedCandidate) {
+                document.getElementById('challenge-feedback').innerHTML = "⚠️ Bitte wähle zuerst links einen Bewerber aus!";
+                return;
+            }
+            
+            // Vorherige Zuweisungen des Jobs löschen
+            for (let c in assignments) {
+                if (assignments[c] === job) assignments[c] = null;
+            }
+            
+            assignments[selectedCandidate] = job;
+            
+            // UI aktualisieren
+            document.getElementById('c-' + selectedCandidate).classList.remove('selected');
+            document.getElementById('c-' + selectedCandidate).classList.add('matched');
+            
+            document.getElementById('challenge-feedback').innerHTML = `Zugewiesen: ${selectedCandidate.toUpperCase()} arbeitet jetzt als ${job.toUpperCase()}.`;
+            selectedCandidate = null;
+        }
+
+        function checkChallenge() {
+            const f = document.getElementById('challenge-feedback');
+            if (!assignments.anna || !assignments.ben || !assignments.chris) {
+                f.innerHTML = "❌ Nicht alle Stellen oder Bewerber wurden besetzt! Jeder braucht genau einen Job.";
+                return;
+            }
+            if (assignments.ben !== 'dev') {
+                f.innerHTML = "❌ Fehlgeschlagen! Ben hat keinen Job oder arbeitet nicht als Entwickler. Da er nichts anderes kann, ist er jetzt arbeitslos!";
+                return;
+            }
+            if (assignments.anna === 'dev') {
+                f.innerHTML = "❌ Knapp vorbei! Du bist gierig vorgegangen. Weil Anna den Dev-Job blockiert, musste Ben gefeuert werden. Finde das globale Optimum!";
+                return;
+            }
+            if (assignments.anna === 'mkt' && assignments.ben === 'dev' && assignments.chris === 'sales') {
+                f.innerHTML = "🎉 PERFEKT! Du hast das Rätsel gelöst. Indem Anna freiwillig auf Marketing (80%) ausgewichen ist, konntest du ein perfektes Matching erzielen, bei dem alle 3 Personen erfolgreich untergebracht sind!";
+            } else {
+                f.innerHTML = "❌ Diese Kombination hinterlässt unglückliche Fehlbesetzungen. Versuche es noch einmal!";
             }
         }
 
-        function resetBipartite() {
-            bipartiteStep = 0;
-            document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
-            document.getElementById('bipartite-log').innerHTML = "Simulator zurückgesetzt. Bereit.";
+        function resetChallenge() {
+            assignments = { anna: null, ben: null, chris: null };
+            selectedCandidate = null;
+            document.querySelectorAll('#challenge .node').forEach(n => n.className = 'node');
+            document.getElementById('challenge-feedback').innerHTML = "Herausforderung zurückgesetzt. Probiere es noch mal!";
         }
 
-        // Initiale Berechnung
+        // Init
         updateScores();
     </script>
 </body>
