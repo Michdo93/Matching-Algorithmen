@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Handbuch der Matching-Algorithmen</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --accent: #0d9488;
+            --accent-light: #f0fdfa;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            sticky-top: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            scroll-margin-top: 70px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #0f172a;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #334155;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #475569;
+        }
+
+        .grid {
+            display: table;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .row {
+            display: table-row;
+        }
+
+        .col {
+            display: table-cell;
+            width: 50%;
+            padding: 15px;
+            vertical-align: top;
+        }
+
+        /* Interactive Sandbox Styles */
+        .sandbox {
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .control-group {
+            margin-bottom: 12px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+        }
+
+        .match-bar-container {
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            height: 20px;
+            width: 100%;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .match-bar {
+            background-color: var(--accent);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th, table td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .flex-container {
+            display: table;
+            width: 100%;
+        }
+
+        .node-col {
+            display: table-cell;
+            width: 30%;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .node {
+            background: white;
+            border: 2px solid #94a3b8;
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin: 10px auto;
+            width: 120px;
+            font-weight: bold;
+        }
+
+        .node.active {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .log-box {
+            background-color: #1e293b;
+            color: #38bdf8;
+            padding: 12px;
+            border-radius: 6px;
+            height: 100px;
+            overflow-y: auto;
+            font-family: monospace;
+            margin-top: 15px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Das interaktive Handbuch der Matching-Algorithmen</h1>
+        <p>Von einfachen Kriterien-Scores bis zu komplexer Graphentheorie spielerisch erklärt.</p>
+    </header>
+
+    <nav>
+        <a href="#score">1. Score-Matching</a>
+        <a href="#gale-shapley">2. Gale-Shapley</a>
+        <a href="#bipartite">3. Maximum Bipartite</a>
+    </nav>
+
+    <main>
+        <!-- SECTION 1: SCORE MATCHING -->
+        <section id="score">
+            <h2>1. Kriterienbasiertes Score-Matching</h2>
+            <p>Das einfachste Matching-Verfahren basiert auf gewichteten Punkten. Jede Partei legt fest, wie wichtig ihr bestimmte Eigenschaften sind. Das System berechnet daraus eine Prozentzahl für Übereinstimmungen.</p>
+            
+            <div class="sandbox">
+                <h3>Interaktive Sandbox: Passe deine Prioritäten an</h3>
+                <div class="grid">
+                    <div class="row">
+                        <div class="col">
+                            <div class="control-group">
+                                <label for="weight-remote">Wichtigkeit Homeoffice (0-10):</label>
+                                <input type="range" id="weight-remote" min="0" max="10" value="8" oninput="updateScores()">
+                            </div>
+                            <div class="control-group">
+                                <label for="weight-salary">Wichtigkeit Top-Gehalt (0-10):</label>
+                                <input type="range" id="weight-salary" min="0" max="10" value="4" oninput="updateScores()">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h4>Beste Job-Matches für dich:</h4>
+                            <div style="margin-top: 10px;">
+                                <strong>Tech Corp (100% Remote, mäßiges Gehalt)</strong>
+                                <div class="match-bar-container"><div id="bar-tech" class="match-bar"></div></div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <strong>Finance Inc (Präsenzpflicht, Spitzengehalt)</strong>
+                                <div class="match-bar-container"><div id="bar-finance" class="match-bar"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Implementierung im Code (SQL-Beispiel)</h3>
+            <p>In echten Systemen lässt sich dieses Matching extrem schnell direkt auf Datenbankebene mit einfachen mathematischen Formeln berechnen:</p>
+            <pre>SELECT job_title,
+       ((offers_remote * :user_pref_remote * 0.6) + 
+        (pays_well * :user_pref_salary * 0.4)) AS match_score
+FROM jobs
+ORDER BY match_score DESC;</pre>
+        </section>
+
+        <!-- SECTION 2: GALE-SHAPLEY -->
+        <section id="gale-shapley">
+            <h2>2. Gale-Shapley (Stabiles Matching)</h2>
+            <p>Wenn zwei Gruppen jeweils eine Rangliste von Favoriten der Gegenseite haben (z. B. Universitäten und Studenten), löst der <strong>Gale-Shapley-Algorithmus</strong> das Problem so, dass eine <em>stabile Zuordnung</em> entsteht. Das bedeutet: Es gibt kein Paar, das heimlich miteinander durchbrennen würde, weil sie sich gegenseitig lieber hätten als ihre aktuellen Partner.</p>
+            
+            <p><strong>Das Prinzip:</strong> Eine Seite macht Anträge (Proposer). Die andere Seite nimmt diese vorläufig an oder lehnt ab, wenn ein besserer Bewerber vorbeikommt.</p>
+            
+            <h3>Technische Integration</h3>
+            <p>Solche zweiseitigen Märkte werden meistens im Backend (z.B. in Python oder Node.js) im Arbeitsspeicher berechnet, da der Zustand iterativ angepasst werden muss.</p>
+            <pre>function galeShapley(proposers, acceptors) {
+    // Iterative Anträge, bis alle stabil vergeben sind...
+}</pre>
+        </section>
+
+        <!-- SECTION 3: MAXIMUM BIPARTITE MATCHING -->
+        <section id="bipartite">
+            <h2>3. Maximum Bipartite Matching</h2>
+            <p>Hier geht es nicht um die individuelle Liebe oder Präferenzen, sondern um die <strong>maximale Systemeffizienz</strong>. Perfekt für Logistik-Plattformen wie Uber oder Lieferdienste: Wie teilt man Fahrer und Fahrgäste so auf, dass insgesamt die maximale Anzahl an Fahrten stattfindet?</p>
+            
+            <div class="sandbox">
+                <h3>Interaktiver Simulator (Ford-Fulkerson Prinzip)</h3>
+                <p>Klicke auf "Nächster Schritt", um zu sehen, wie der Algorithmus Pfade sucht und bestehende Zuweisungen dynamisch optimiert ("augmentiert"), um die Gesamtzahl der Matches zu erhöhen.</p>
+                
+                <div class="flex-container" style="margin: 20px 0;">
+                    <div class="node-col">
+                        <div id="driver-0" class="node">Fahrer 1</div>
+                        <div id="driver-1" class="node">Fahrer 2</div>
+                        <div id="driver-2" class="node">Fahrer 3</div>
+                    </div>
+                    <div class="node-col" style="font-size: 2rem; color: #94a3b8;">➔</div>
+                    <div class="node-col">
+                        <div id="passenger-0" class="node">Kunde A</div>
+                        <div id="passenger-1" class="node">Kunde B</div>
+                        <div id="passenger-2" class="node">Kunde C</div>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="nextBipartiteStep()">Nächster Schritt</button>
+                <button class="btn" style="background-color: #64748b;" onclick="resetBipartite()">Zurücksetzen</button>
+                
+                <div id="bipartite-log" class="log-box">Simulator bereit. Klicke auf "Nächster Schritt"...</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Score Matching Logik
+        function updateScores() {
+            const wRemote = parseFloat(document.getElementById('weight-remote').value);
+            const wSalary = parseFloat(document.getElementById('weight-salary').value);
+            const maxWeight = wRemote + wSalary || 1;
+
+            // Attribute: Tech Corp (Remote: 1.0, Salary: 0.3)
+            const scoreTech = ((1.0 * wRemote) + (0.3 * wSalary)) / maxWeight * 100;
+            // Attribute: Finance Inc (Remote: 0.0, Salary: 1.0)
+            const scoreFinance = ((0.0 * wRemote) + (1.0 * wSalary)) / maxWeight * 100;
+
+            document.getElementById('bar-tech').style.width = scoreTech + '%';
+            document.getElementById('bar-finance').style.width = scoreFinance + '%';
+        }
+
+        // Bipartite Simulation Logik
+        let bipartiteStep = 0;
+        function nextBipartiteStep() {
+            const log = document.getElementById('bipartite-log');
+            if (bipartiteStep === 0) {
+                document.getElementById('driver-0').classList.add('active');
+                document.getElementById('passenger-0').classList.add('active');
+                log.innerHTML = "Schritt 1: Fahrer 1 sucht den nächsten freien Kunden... Kunde A ist frei! Temporäres Match erstellt.";
+                bipartiteStep++;
+            } else if (bipartiteStep === 1) {
+                document.getElementById('driver-1').classList.add('active');
+                document.getElementById('passenger-1').classList.add('active');
+                log.innerHTML = "Schritt 2: Fahrer 2 sucht... Kunde B ist frei! Temporäres Match erstellt.";
+                bipartiteStep++;
+            } else if (bipartiteStep === 2) {
+                document.getElementById('driver-2').classList.add('active');
+                log.innerHTML = "Schritt 3: Fahrer 3 sucht. Kunde A ist besetzt von Fahrer 1. Augmentierender Pfad startet: Fahrer 1 wird gefragt, ob er ausweichen kann...";
+                bipartiteStep++;
+            } else if (bipartiteStep === 3) {
+                document.getElementById('passenger-2').classList.add('active');
+                log.innerHTML = "Schritt 4: Erfolg! Fahrer 1 weicht auf den freien Kunden C aus. Fahrer 3 übernimmt Kunde A. Alle 3 Fahrer sind vermittelt! (Maximale Kapazität erreicht).";
+                bipartiteStep++;
+            }
+        }
+
+        function resetBipartite() {
+            bipartiteStep = 0;
+            document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+            document.getElementById('bipartite-log').innerHTML = "Simulator zurückgesetzt. Bereit.";
+        }
+
+        // Initiale Berechnung
+        updateScores();
+    </script>
+</body>
+</html>
